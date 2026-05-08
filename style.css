@@ -1,0 +1,331 @@
+body{
+    margin: 0;
+    font-family: Outfit, 'Segoe UI', sans-serif;
+}
+header{
+    padding: 20px 50px 20px 50px;
+    text-align: center;
+}
+.top-banner{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 220px;
+    background-color: rgb(169, 158, 144);
+}
+.section-2{
+    margin-top: -30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 30px 30px 0px 0px;
+    background-color: white;
+    min-height: 500px;
+}
+.cards-carousel {
+    width: 100vw;
+    padding: 20px;
+    display: flex;
+    overflow-x: scroll;
+}
+.card{
+    margin: 10px 10px;
+    width: 220px;
+    border: 1px solid rgb(217, 217, 217);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.product-image{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 220px;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(rgb(248, 248, 248) 71.23%, rgb(255, 229, 231) 98.74%, rgb(211, 191, 166) 126.26%);
+}
+.product-image img {
+    margin: auto;
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* add this */
+
+}
+.card:hover .product-image img {
+    transform: scale(1.12);
+}
+.product-info{
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.product-title{
+    padding-bottom: 6px;
+    border-bottom: 2px dashed rgb(217, 217, 217);
+}
+.product-title h2{
+    font-size: 20px;
+    margin: 0px;
+    font-weight: 700;
+}
+.product-title p{
+    font-size: 14px;
+    margin: 5px 0px;
+    color: #bcbcbc;
+    font-weight: 500;
+}
+.product-pricing {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: flex-end;
+}
+.product-discount{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0px;
+}
+.product-discount h4{
+    margin: 0px;
+}
+.discount-percent{
+    background-color: rgb(194, 107, 115);
+    padding: 2px 6px;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 30px;
+    margin: 0px;
+}
+.pricing .pricing-div{
+    display: flex;  
+    gap: 20px;
+    margin-bottom: 10px;
+}
+.mrp-label, .sale-label {
+    font-size: 10px;
+    margin: 0px;
+    padding: 0px;
+}
+.mrp-val, .sale-val {
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px;
+}
+.mrp-val {
+    text-decoration: line-through;
+}
+.mrp, .sale {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 0px;
+    padding-left: 14px;
+    font-weight: 700;
+
+}
+.mrp {
+    color: #bcbcbc;
+}
+.sale{
+    color: #179147;
+    background: linear-gradient(279deg, #fff 16.7%, #d3ffde 112.34%);
+    clip-path: polygon(6% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+.add-cart{
+    padding: 15px;
+    width: 100%;
+    border-radius: 10px;
+    border:none;
+    background-color: rgba(255, 209, 0, 1);
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 1px 1px 4px;
+}
+
+.select-size {
+    padding: 15px;
+    width: 100%;
+    border-radius: 10px;
+    border: none;
+    background-color: rgba(255, 209, 0, 1);
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 1px 1px 4px;
+    cursor: pointer;
+}
+
+@media (min-width: 768px) {
+    .cards-carousel {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        overflow-x: unset;
+        padding: 30px;
+        gap: 20px;
+        width: auto;
+        box-sizing: border-box;
+    }
+    .card {
+        width: auto;
+        margin: 0;
+    }
+    .product-image {
+        width: 100%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards-carousel {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 40px;
+        max-width: 1200px;
+    }
+}
+
+
+/* modal css  */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+.modal-overlay.active {
+    display: flex;
+}
+.modal {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 560px;
+    position: relative;
+}
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #333;
+    line-height: 1;
+}
+.modal-top {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+.modal-product-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    background: linear-gradient(rgb(248, 248, 248) 71.23%, rgb(255, 229, 231) 98.74%, rgb(211, 191, 166) 126.26%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+.modal-product-image img {
+    width: 80px;
+}
+.modal-product-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.modal-product-details h2 {
+    font-size: 18px;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+}
+.modal-price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.modal-sale-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+}
+.modal-mrp-price {
+    font-size: 15px;
+    color: #bcbcbc;
+    text-decoration: line-through;
+}
+.modal-section-label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 12px;
+}
+.modal-section-label span {
+    font-weight: 600;
+    color: #000;
+}
+.color-swatches {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.swatch {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+.swatch.active {
+    border: 2px solid rgb(255, 209, 0);
+    outline: 1px solid rgb(255, 209, 0);
+    outline-offset: 2px;
+}
+.size-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+.size-pill {
+    padding: 10px 16px;
+    border-radius: 30px;
+    border: 1px solid rgb(217, 217, 217);
+    font-size: 14px;
+    cursor: pointer;
+    background: white;
+    font-family: inherit;
+    color: #555;
+}
+.size-pill.active {
+    background: var(--Yellow-Y50, #FFFAE6);
+    border: 1px solid rgb(255, 209, 0);
+    font-weight: 600;
+    color: #000;
+}
+.size-pill.unavailable {
+    color: #d0d0d0;
+    border-color: #ebebeb;
+    cursor: not-allowed;
+}
+.modal-add-cart {
+    width: 100%;
+    padding: 18px;
+    background-color: rgb(255, 209, 0);
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 1px 1px 4px;
+
+}
